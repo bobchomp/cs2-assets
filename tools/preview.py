@@ -29,6 +29,23 @@ def img(path, data=False):
     return im
 
 
+def tinted(prefix):
+    """Preview colour variations: --tint RRGGBB,RRGGBB,RRGGBB multiplies ControlMask R/G/B areas."""
+    import numpy as np
+    from PIL import Image
+    cols = [tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)) for h in args[args.index("--tint") + 1].split(",")]
+    b = np.asarray(Image.open(folder / f"{prefix}_BaseColor.png").convert("RGBA"), np.float32) / 255
+    cm = folder / f"{prefix}_ControlMask.png"
+    m = np.asarray(Image.open(cm).convert("RGBA"), np.float32) / 255 if cm.exists() else np.zeros_like(b)
+    rgb = b[..., :3].copy()
+    for i, c in enumerate(cols[:3]):
+        k = m[..., i:i + 1]
+        rgb = rgb * (1 - k) + rgb * np.array(c, np.float32) * k
+    tmp = Path(out).with_name("_tinted_" + prefix + ".png")
+    Image.fromarray((np.dstack([rgb, b[..., 3:]]) * 255).astype(np.uint8), "RGBA").save(tmp)
+    return bpy.data.images.load(str(tmp))
+
+
 def tex_mat(prefix):
     m = bpy.data.materials.new(prefix)
     m.use_nodes = True
@@ -39,6 +56,8 @@ def tex_mat(prefix):
         n.image = im
         return n
     base = img(folder / f"{prefix}_BaseColor.png")
+    if base and "--tint" in args:
+        base = tinted(prefix)
     if base:
         n = node(base)
         nt.links.new(n.outputs["Color"], b.inputs["Base Color"])
@@ -110,6 +129,9 @@ lo = Vector([min(p[i] for p in pts) for i in range(3)])
 hi = Vector([max(p[i] for p in pts) for i in range(3)])
 ctr = (lo + hi) / 2
 rad = (hi - lo).length / 2
+if "--focus" in args:  # --focus x,y,z,radius
+    fx, fy, fz, fr = map(float, args[args.index("--focus") + 1].split(","))
+    ctr, rad = Vector((fx, fy, fz)), fr
 dist = rad * 3.4
 cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
 sc.collection.objects.link(cam)

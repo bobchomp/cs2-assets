@@ -51,6 +51,7 @@ def main():
 
     # textures: lod -> {map: (w, h)}; shared ones come from settings.json
     tex = {None: {}, "LOD1": {}, "LOD2": {}}
+    shared_main = {"LOD1": set(), "LOD2": set()}  # maps a LOD takes from the main texture set
     meshes = set()
     settings = {}
 
@@ -72,6 +73,8 @@ def main():
             errors.append(f"settings.json: source '{frm}' not found")
             continue
         tex[m.group(1)][m.group(2)] = png_size(src)
+        if m.group(1) and re.fullmatch(rf"(\.\./{re.escape(name)}/)?{re.escape(name)}_({MAPS})\.png", frm):
+            shared_main[m.group(1)].add(m.group(2))
     if kind == "decal" and settings.get("materialTemplate") != "DefaultDecal":
         errors.append('decals need "materialTemplate": "DefaultDecal" in settings.json')
 
@@ -139,7 +142,7 @@ def main():
         set_lo, set_hi = (512, 1024) if lod == "LOD2" else (lo, hi)
         sizes = {s for s in maps.values() if s}
         for mp, s in maps.items():
-            if not s:
+            if not s or (lod and mp in shared_main[lod]):  # wiki: LOD2 may reuse the main textures
                 continue
             w, h = s
             if w & (w - 1) or h & (h - 1):

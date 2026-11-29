@@ -58,9 +58,11 @@ class MeshBuilder:
             if side in rects:
                 self.quad(*corners, rects[side])
 
-    def to_object(self, name, material=True):
+    def to_object(self, name, material=True, recalc_normals=False):
         bmesh.ops.remove_doubles(self.bm, verts=self.bm.verts, dist=1e-5)
-        bmesh.ops.recalc_face_normals(self.bm, faces=self.bm.faces)
+        bmesh.ops.triangulate(self.bm, faces=self.bm.faces, quad_method="BEAUTY", ngon_method="BEAUTY")
+        if recalc_normals:  # only safe for closed meshes; faces are built outward-facing anyway
+            bmesh.ops.recalc_face_normals(self.bm, faces=self.bm.faces)
         mesh = bpy.data.meshes.new(name)
         self.bm.to_mesh(mesh)
         self.bm.free()
