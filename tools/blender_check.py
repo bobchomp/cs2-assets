@@ -33,13 +33,19 @@ def main():
     for fbx in sorted(folder.glob("*.fbx")):
         tris, mats, lo, hi = load(fbx)
         suffix = fbx.stem[len(name):].lstrip("_")
+        is_sub = suffix.split("_")[-1] in SUBMESH
         info[suffix or "main"] = tris
         size = [round(hi[i] - lo[i], 2) for i in range(3)]
         print(f"{fbx.name}: {tris} tris, materials={sorted(mats)}, size={size}, min={[round(v, 2) for v in lo]}")
-        if suffix in SUBMESH and mats:
+        if is_sub and mats:
             errors.append(f"{fbx.name}: sub-meshes must have no material")
-        if suffix not in SUBMESH and len(mats) != 1:
-            errors.append(f"{fbx.name}: expected exactly 1 material, found {len(mats)}")
+        if not is_sub:
+            if len(mats) != 1:
+                errors.append(f"{fbx.name}: expected exactly 1 material, found {len(mats)}")
+            elif mats - {fbx.stem, fbx.stem + "_Mtl"}:
+                errors.append(f"{fbx.name}: material must be named {fbx.stem} or {fbx.stem}_Mtl")
+            if abs(lo[2]) > 0.01:
+                print(f"WARN  {fbx.name}: lowest point is z={lo[2]:.2f}; ground should be 0 (ok if underground part is intended)")
     main_t = info.get("main")
     if main_t and "LOD1" in info and info["LOD1"] >= main_t * 0.5:
         errors.append(f"LOD1 has {info['LOD1']} tris, target < 50% of main ({main_t})")
