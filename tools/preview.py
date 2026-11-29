@@ -123,6 +123,21 @@ for f in sorted(folder.glob("*.fbx")):
             mat = tex_mat(tex_prefix)
         o.data.materials.append(mat)
 
+# The game renders single-sided: make back faces transparent so inverted faces show up as holes.
+for m in bpy.data.materials:
+    if not m.use_nodes:
+        continue
+    nt = m.node_tree
+    outn = nt.nodes["Material Output"]
+    src = outn.inputs["Surface"].links[0].from_socket
+    geo = nt.nodes.new("ShaderNodeNewGeometry")
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(geo.outputs["Backfacing"], mix.inputs[0])
+    nt.links.new(src, mix.inputs[1])
+    nt.links.new(tr.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], outn.inputs["Surface"])
+
 objs = [o for o in sc.objects if o.type == "MESH"]
 pts = [o.matrix_world @ Vector(c) for o in objs for c in o.bound_box]
 lo = Vector([min(p[i] for p in pts) for i in range(3)])

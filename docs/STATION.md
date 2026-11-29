@@ -1,9 +1,22 @@
-# UK_RuralStation01: "Ashcombe" rural British station
+# "Ashcombe" rural British station (two layouts)
+
+| Asset | Layout | Lot | Main / LOD1 / LOD2 tris |
+|---|---|---|---|
+| `UK_RuralStation01` | two platforms, double track, footbridge, shelter | 25 × 5 cells (200 × 40 m) | 10 327 / 4 903 / 165 |
+| `UK_RuralStation02` | single platform, single track | 25 × 3 cells (200 × 24 m) | 7 449 / 2 993 / 51 |
+
+The single-platform version puts the track centre 1.875 m from the platform edge, half the wiki's
+double-track spacing. **Verify in-game** that trains don't clip the platform or leave a gap. Its geometry is the same
+building, canopy and up platform shifted 4 m back so the 3-cell lot stays centred. It has name boards at x = ±40.
+
+The sections below describe the full two-platform layout.
 
 Status: **v0.1 model built, waiting on the calibration result** (export variant). The editor setup
 steps (track, paths, markers, colours) will be written once calibration confirms orientation.
 
-Source: `src/UK_RuralStation01/` (`build.py` geometry, `atlas.py` textures). Output: `ProjectFiles/UK_RuralStation01/`.
+Source: `src/UK_RuralStation01/` (`build.py` geometry for both layouts, `atlas.py` textures). Output: `ProjectFiles/UK_RuralStation01/` and `ProjectFiles/UK_RuralStation02/`.
+
+QA: `tools/preview.py` renders single-sided like the game, so an inverted face shows as a hole.
 
 ## Design
 

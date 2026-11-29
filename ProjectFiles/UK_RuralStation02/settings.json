@@ -1,0 +1,12 @@
+{
+  "sharedAssets": {
+    "UK_RuralStation02_LOD1_BaseColor.png": "UK_RuralStation02_BaseColor.png",
+    "UK_RuralStation02_LOD1_ControlMask.png": "UK_RuralStation02_ControlMask.png",
+    "UK_RuralStation02_LOD1_MaskMap.png": "UK_RuralStation02_MaskMap.png",
+    "UK_RuralStation02_LOD1_Normal.png": "UK_RuralStation02_Normal.png",
+    "UK_RuralStation02_LOD2_BaseColor.png": "UK_RuralStation02_BaseColor.png",
+    "UK_RuralStation02_LOD2_ControlMask.png": "UK_RuralStation02_ControlMask.png",
+    "UK_RuralStation02_LOD2_MaskMap.png": "UK_RuralStation02_MaskMap.png",
+    "UK_RuralStation02_LOD2_Normal.png": "UK_RuralStation02_Normal.png"
+  }
+}

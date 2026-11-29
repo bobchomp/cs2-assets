@@ -1,11 +1,13 @@
-"""UK_RuralStation01: a rural British two-platform railway station for Cities: Skylines II.
+"""Rural British railway station ("Ashcombe") for Cities: Skylines II, in two layouts.
 
-Run: <python-with-bpy> src/UK_RuralStation01/build.py [variant]
-Output: ProjectFiles/UK_RuralStation01/  (import with the "City Service" preset; see docs/STATION.md)
+  UK_RuralStation01  two platforms, double track, footbridge + shelter   lot 25 x 5 cells (200 x 40 m)
+  UK_RuralStation02  single platform, single track                       lot 25 x 3 cells (200 x 24 m)
+
+Run: <python-with-bpy> src/UK_RuralStation01/build.py [variant] [01|02]   (default: both)
+Output: ProjectFiles/<name>/  (see docs/STATION.md)
 
 Blender space: metres, Z up, X along the track, -Y = road side (front), pivot = lot centre at ground.
-Lot 25 x 5 cells (200 x 40 m): X -100..100, Y -20..20.
-Track network (placed in the editor): double track centred on Y = TRACK_Y, platform edges 7.5 m apart.
+Geometry is modelled in one shared frame and shifted by DY so each lot is centred on the origin.
 """
 import json
 import math
@@ -20,14 +22,22 @@ import cs2kit as K  # noqa: E402
 import atlas as A  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
+LAYOUTS = {
+    # double: platform edges 7.5 m apart around the network centreline (wiki measurements)
+    "01": dict(name="UK_RuralStation01", double=True, track_y=2.0, dy=0.0, lot=(25, 5)),
+    # single: platform edge 1.875 m from the track centre (half of the double-track spacing; verify in-game)
+    "02": dict(name="UK_RuralStation02", double=False, track_y=-1.75 + 1.875, dy=4.0, lot=(25, 3)),
+}
 NAME = "UK_RuralStation01"
 OUT = ROOT / "ProjectFiles" / NAME
+DOUBLE = True
+DY = 0.0
 
 # ---- layout (metres) -------------------------------------------------------------------
 PH = 0.85                      # platform height (base game Train Station 01)
-TRACK_Y = 2.0                  # network centreline
-P1 = (-8.0, TRACK_Y - 3.75)    # up platform (road side) y-range
-P2 = (TRACK_Y + 3.75, 10.25)   # down platform y-range
+TRACK_Y = 2.0                  # network centreline (set per layout)
+P1 = (-8.0, -1.75)             # up platform (road side) y-range, same in both layouts
+P2 = (5.75, 10.25)             # down platform y-range (double layout only)
 PX = 80.0                      # platforms run x -80..80 (160 m), ramps beyond
 RAMP = 6.8
 COPING = 0.9
@@ -501,9 +511,9 @@ def canopy(b):
     yw, yf = HALL["y"][1], CANOPY["y_front"]
     zw, zf, vh = CANOPY["z_wall"], CANOPY["z_front"], CANOPY["valance"]
     t = 0.15
-    top = [(x0, yf, zf), (x1, yf, zf), (x1, yw, zw), (x0, yw, zw)]
+    top = [(x0, yw, zw), (x1, yw, zw), (x1, yf, zf), (x0, yf, zf)]          # faces up
     b.tiled(top, X, "slate")
-    under = [(x0, yw, zw - t), (x1, yw, zw - t), (x1, yf, zf - t), (x0, yf, zf - t)]
+    under = [(x0, yf, zf - t), (x1, yf, zf - t), (x1, yw, zw - t), (x0, yw, zw - t)]  # faces down
     b.tiled(under, X, "boards")
     b.rect((x0, yf, zf - t), X * (x1 - x0), Z * t, "white")                       # front edge
     b.tiled(sorted_ccw([(x1, yf, zf - t), (x1, yw, zw - t), (x1, yw, zw), (x1, yf, zf)], X), Y, "white")
@@ -636,12 +646,9 @@ def name_board(b, x, y, facing):
     w, z0, z1 = 4.0, 2.1, 3.0
     for xp in (x - w / 2 + 0.3, x + w / 2 - 0.3):
         b.box((xp - 0.05, y - 0.05, PH), (xp + 0.05, y + 0.05, z1 + 0.1), "blackiron", skip=("-z",))
-    yf = y + facing * 0.06
-    p0 = (x - w / 2, yf, z0) if facing > 0 else (x + w / 2, yf, z0)
-    b.rect(p0, X * w * (1 if facing > 0 else -1), Z * (z1 - z0), "sign", stretch=True)
-    yb = y - facing * 0.06
-    p1 = (x + w / 2, yb, z0) if facing > 0 else (x - w / 2, yb, z0)
-    b.rect(p1, X * w * (-1 if facing > 0 else 1), Z * (z1 - z0), "sign", stretch=True)
+    for sgn in (1, -1):  # one outward-facing board face on each side, text reading left-to-right
+        yy = y + sgn * 0.06
+        b.rect((x + sgn * w / 2, yy, z0), X * (-sgn * w), Z * (z1 - z0), "sign", stretch=True)
     b.box((x - w / 2, y - 0.06, z1), (x + w / 2, y + 0.06, z1 + 0.05), "blackiron")
     b.box((x - w / 2, y - 0.06, z0 - 0.05), (x + w / 2, y + 0.06, z0), "blackiron")
 
@@ -650,14 +657,18 @@ def build_main(detail):
     b = Builder(detail)
     win = Windows()
     platform(b, *P1, track_side=+1)
-    platform(b, *P2, track_side=-1)
     building(b, win)
     canopy(b)
-    shelter(b)
-    footbridge(b)
+    if DOUBLE:
+        platform(b, *P2, track_side=-1)
+        shelter(b)
+        footbridge(b)
     if detail < 2:
         name_board(b, -40.0, P1[0] + 1.6, +1)
-        name_board(b, -40.0, P2[1] - 1.2, -1)
+        if DOUBLE:
+            name_board(b, -40.0, P2[1] - 1.2, -1)
+        else:
+            name_board(b, 40.0, P1[0] + 1.6, +1)
     return b, win
 
 
@@ -665,7 +676,7 @@ def build_lod2():
     """Silhouette-only far LOD (target <= 500 tris), sharing the main textures."""
     b = Builder(2)
     win = Windows()
-    for (y0, y1) in (P1, P2):
+    for (y0, y1) in ((P1, P2) if DOUBLE else (P1,)):
         b.box((-PX - RAMP / 2, y0, 0), (PX + RAMP / 2, y1, PH), {"+z": "tarmac", "-y": "engbrick", "+y": "engbrick",
                                                               "-x": "engbrick", "+x": "engbrick"})
     hx, hy, he = HALL["x"], HALL["y"], HALL["eaves"]
@@ -675,8 +686,9 @@ def build_lod2():
     gable_roof(b, hx, hy, he, HALL["pitch"], "x", overhang=0.3, skip_gable=("-x",))
     gable_roof(b, ox, oy, oe, HOUSE["pitch"], "y", overhang=0.3)
     canopy(b)
-    shelter(b)
-    footbridge(b)
+    if DOUBLE:
+        shelter(b)
+        footbridge(b)
     return b, win
 
 
@@ -690,7 +702,16 @@ def lod2_windows(win_main):
     return w
 
 
-def main(variant=K.DEFAULT_VARIANT):
+def configure(key):
+    global NAME, OUT, DOUBLE, DY, TRACK_Y
+    cfg = LAYOUTS[key]
+    NAME, DOUBLE, DY, TRACK_Y = cfg["name"], cfg["double"], cfg["dy"], cfg["track_y"]
+    OUT = ROOT / "ProjectFiles" / NAME
+
+
+def main(variant=K.DEFAULT_VARIANT, key="01"):
+    from mathutils import Matrix
+    configure(key)
     K.reset()
     b0, win0 = build_main(0)
     main_obj = b0.to_object(NAME)
@@ -702,16 +723,19 @@ def main(variant=K.DEFAULT_VARIANT):
     lod2 = b2.to_object(NAME + "_LOD2")
     lod2_win = lod2_windows(win0).build(NAME + "_LOD2_Win")
     for o in (main_obj, win_obj, lod1, lod1_win, lod2, lod2_win):
+        o.data.transform(Matrix.Translation((0, DY, 0)))   # centre the lot on the pivot
         K.export_fbx(o, OUT, variant)
     A.save(OUT, NAME)
     maps = ("BaseColor", "ControlMask", "MaskMap", "Normal")
     shared = {f"{NAME}_{lod}_{m}.png": f"{NAME}_{m}.png" for lod in ("LOD1", "LOD2") for m in maps}
     (OUT / "settings.json").write_text(json.dumps({"sharedAssets": shared}, indent=2) + "\n")
     stats = {o.name: K.tris(o) for o in (main_obj, win_obj, lod1, lod1_win, lod2, lod2_win)}
-    print(json.dumps(stats, indent=1))
+    print(NAME, json.dumps(stats))
     return stats
 
 
 if __name__ == "__main__":
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
-    main(args[0] if args else K.DEFAULT_VARIANT)
+    variant = args[0] if args else K.DEFAULT_VARIANT
+    for key in (args[1:] or LAYOUTS):
+        main(variant, key)
