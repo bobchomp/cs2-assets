@@ -46,6 +46,10 @@ def main():
     a = ap.parse_args()
     folder, kind, name = a.folder, a.type, a.folder.name
     errors, warns = [], []
+    if "_" in name:
+        errors.append(f"asset name '{name}' contains '_': the CS2 importer splits names at underscores into "
+                      "Theme_Name_Level_LotSize_Module_LOD_Material fields and skips the folder on an unknown "
+                      "field (FormatException). Use e.g. '{}'".format(name.replace("_", "")))
     tex_re = re.compile(rf"^{re.escape(name)}(?:_(LOD[12]))?_({MAPS})\.png$")
     mesh_re = re.compile(rf"^{re.escape(name)}(?:_(LOD[12]))?(?:_(Win|Wim|Gls|Gra|Wat))?\.fbx$")
 

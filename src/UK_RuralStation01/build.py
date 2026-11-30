@@ -1,7 +1,7 @@
 """Rural British railway station ("Ashcombe") for Cities: Skylines II, in two layouts.
 
-  UK_RuralStation01  two platforms, double track, footbridge + shelter   lot 25 x 5 cells (200 x 40 m)
-  UK_RuralStation02  single platform, single track                       lot 25 x 3 cells (200 x 24 m)
+  AshcombeStation01  two platforms, double track, footbridge + shelter   lot 25 x 5 cells (200 x 40 m)
+  AshcombeStation02  single platform, single track                       lot 25 x 3 cells (200 x 24 m)
 
 Run: <python-with-bpy> src/UK_RuralStation01/build.py [variant] [01|02]   (default: both)
 Output: ProjectFiles/<name>/  (see docs/STATION.md)
@@ -27,11 +27,11 @@ from mathutils import Vector  # noqa: E402
 
 LAYOUTS = {
     # double: platform edges 7.5 m apart around the network centreline (wiki measurements)
-    "01": dict(name="UK_RuralStation01", double=True, track_y=2.0, dy=0.0, lot=(25, 5)),
+    "01": dict(name="AshcombeStation01", double=True, track_y=2.0, dy=0.0, lot=(25, 5)),
     # single: platform edge 1.875 m from the track centre (half of the double-track spacing; verify in-game)
-    "02": dict(name="UK_RuralStation02", double=False, track_y=-1.75 + 1.875, dy=4.0, lot=(25, 3)),
+    "02": dict(name="AshcombeStation02", double=False, track_y=-1.75 + 1.875, dy=4.0, lot=(25, 3)),
 }
-NAME = "UK_RuralStation01"
+NAME = "AshcombeStation01"
 OUT = ROOT / "ProjectFiles" / NAME
 DOUBLE = True
 DY = 0.0

@@ -20,9 +20,9 @@ printed on top.
    ```
    Documents\CS2\ProjectFiles\
        CS2Calib\
-           CS2Calib_A\   (15 files)
-           CS2Calib_B\   (15 files)
-           CS2Calib_C\   (15 files)
+           CS2CalibA\   (15 files)
+           CS2CalibB\   (15 files)
+           CS2CalibC\   (15 files)
    ```
    Don't rename anything. Names are case sensitive.
 

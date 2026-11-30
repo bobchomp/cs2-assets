@@ -2,8 +2,8 @@
 
 | Asset | Layout | Lot | Main / LOD1 / LOD2 tris |
 |---|---|---|---|
-| `UK_RuralStation01` | two platforms, double track, footbridge, shelter | 25 × 5 cells (200 × 40 m) | 23 665 / 9 001 / 237 |
-| `UK_RuralStation02` | single platform, single track | 25 × 3 cells (200 × 24 m) | 16 457 / 5 275 / 51 |
+| `AshcombeStation01` | two platforms, double track, footbridge, shelter | 25 × 5 cells (200 × 40 m) | 23 665 / 9 001 / 237 |
+| `AshcombeStation02` | single platform, single track | 25 × 3 cells (200 × 24 m) | 16 457 / 5 275 / 51 |
 
 The single-platform version puts the track centre 1.875 m from the platform edge, half the wiki's
 double-track spacing. **Verify in-game** that trains don't clip the platform or leave a gap. Its geometry is the same
@@ -14,7 +14,7 @@ The sections below describe the full two-platform layout.
 Status: **v0.1 model built, waiting on the calibration result** (export variant). The editor setup
 steps (track, paths, markers, colours) will be written once calibration confirms orientation.
 
-Source: `src/UK_RuralStation01/` (`build.py` geometry for both layouts, `atlas.py` textures). Output: `ProjectFiles/UK_RuralStation01/` and `ProjectFiles/UK_RuralStation02/`.
+Source: `src/AshcombeStation01/` (`build.py` geometry for both layouts, `atlas.py` textures). Output: `ProjectFiles/AshcombeStation01/` and `ProjectFiles/AshcombeStation02/`.
 
 QA: `tools/preview.py` renders single-sided like the game, so an inverted face shows as a hole.
 
@@ -72,7 +72,7 @@ QA fixes found by single-sided renders: inverted canopy/sign/riser faces. Two-si
 
 Textures: one 4096² atlas (BaseColor, ControlMask, MaskMap, Normal, **Emissive**). LOD1/LOD2 share it via
 `settings.json`. Each asset folder carries its own copy (≈14 MB). If both are published in one package, `02` can
-share `01`'s textures with `../UK_RuralStation01/...` paths instead.
+share `01`'s textures with `../AshcombeStation01/...` paths instead.
 
 ## Emissive (single-source pipeline)
 

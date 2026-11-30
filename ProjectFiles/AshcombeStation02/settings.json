@@ -1,0 +1,14 @@
+{
+  "sharedAssets": {
+    "AshcombeStation02_LOD1_BaseColor.png": "AshcombeStation02_BaseColor.png",
+    "AshcombeStation02_LOD1_ControlMask.png": "AshcombeStation02_ControlMask.png",
+    "AshcombeStation02_LOD1_MaskMap.png": "AshcombeStation02_MaskMap.png",
+    "AshcombeStation02_LOD1_Normal.png": "AshcombeStation02_Normal.png",
+    "AshcombeStation02_LOD1_Emissive.png": "AshcombeStation02_Emissive.png",
+    "AshcombeStation02_LOD2_BaseColor.png": "AshcombeStation02_BaseColor.png",
+    "AshcombeStation02_LOD2_ControlMask.png": "AshcombeStation02_ControlMask.png",
+    "AshcombeStation02_LOD2_MaskMap.png": "AshcombeStation02_MaskMap.png",
+    "AshcombeStation02_LOD2_Normal.png": "AshcombeStation02_Normal.png",
+    "AshcombeStation02_LOD2_Emissive.png": "AshcombeStation02_Emissive.png"
+  }
+}

@@ -1,9 +1,0 @@
-{
-  "sharedAssets": {
-    "CS2Calib_B_LOD1_BaseColor.png": "CS2Calib_B_BaseColor.png",
-    "CS2Calib_B_LOD1_ControlMask.png": "CS2Calib_B_ControlMask.png",
-    "CS2Calib_B_LOD1_MaskMap.png": "CS2Calib_B_MaskMap.png",
-    "CS2Calib_B_LOD1_Normal.png": "CS2Calib_B_Normal.png",
-    "CS2Calib_B_LOD1_Emissive.png": "CS2Calib_B_Emissive.png"
-  }
-}

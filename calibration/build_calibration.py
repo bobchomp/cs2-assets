@@ -1,7 +1,7 @@
 """Build the CS2 calibration pack: one labelled 8 m test cube per export variant.
 
 Run: <python-with-bpy> calibration/build_calibration.py
-Output: calibration/ProjectFiles/CS2Calib/CS2Calib_{A,B,C}/  (batch-import the CS2Calib folder)
+Output: calibration/ProjectFiles/CS2Calib/CS2Calib{A,B,C}/  (batch-import the CS2Calib folder)
 See docs/CALIBRATION.md for what to check in-game.
 """
 import json
@@ -104,7 +104,7 @@ def cube(builder, full_uv=None):
 
 
 def build(variant):
-    name = f"CS2Calib_{variant}"
+    name = f"CS2Calib{variant}"
     folder = OUT / name
     K.reset()
 

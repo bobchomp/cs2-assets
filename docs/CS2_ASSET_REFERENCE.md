@@ -45,6 +45,10 @@ Blender → ProjectFiles/<AssetName>/  (FBX meshes + PNG textures + settings.jso
 
 ## 2. Naming (case sensitive) [W: Asset_Pipeline_Buildings]
 
+- **No underscores inside the asset name itself.** The importer splits names at `_` into
+  `Theme_Name_Level_LotSize_Module_LOD_Material` fields plus a known suffix. An unknown field makes it skip the whole
+  folder: `CS2Calib_B_LOD1_Win` failed with *FormatException: Parsing ... suffix:'_B' extra:'_LOD1'* (seen in-game,
+  Nov 2026). Use `CS2CalibB`, `AshcombeStation01`. Underscores only for real fields/suffixes. [in-game]
 - The FBX filename **must equal** the mesh object name.
 - Material name = mesh name, or `<mesh>_Mtl`.
 - Pattern: `Theme_AssetName_Level_LotSize_Module_LOD_Material`, for example `EU_Townhouse_L1_2x3`.

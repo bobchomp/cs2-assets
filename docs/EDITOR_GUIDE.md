@@ -7,8 +7,8 @@ depend on things only visible in-game, so expect a round or two of "here's what 
 Budget roughly 15 min (Part A) + 30–60 min per station the first time.
 
 What you're making:
-- **UK_RuralStation01**: two platforms + footbridge, lot 25 × 5 cells
-- **UK_RuralStation02**: single platform, lot 25 × 3 cells
+- **AshcombeStation01**: two platforms + footbridge, lot 25 × 5 cells
+- **AshcombeStation02**: single platform, lot 25 × 3 cells
 
 ---
 
@@ -28,8 +28,8 @@ stands upright, the right size, and not mirrored.
 2. Unzip it into the same `ProjectFiles` folder you used for the calibration test, so you get:
    ```
    Documents\CS2\ProjectFiles\
-       UK_RuralStation01\      (6 .fbx, 5 .png, settings.json)
-       UK_RuralStation02\      (6 .fbx, 5 .png, settings.json)
+       AshcombeStation01\      (6 .fbx, 5 .png, settings.json)
+       AshcombeStation02\      (6 .fbx, 5 .png, settings.json)
    Documents\CS2\Thumbnails\   (icons: keep these OUTSIDE ProjectFiles)
    ```
    Put the `Thumbnails` folder *next to* `ProjectFiles`, not inside it. Don't rename anything.
@@ -43,7 +43,7 @@ Do this once per station. The steps below use 01; repeat for 02.
 1. Start the game → **Editor** → Asset Editor (empty world).
 2. Click **Asset Importer** (bottom-centre).
 3. **Project Root** → `Documents\CS2\ProjectFiles` → *Select Directory*.
-4. **Assets Folder** → `UK_RuralStation01` → *Select Directory*.
+4. **Assets Folder** → `AshcombeStation01` → *Select Directory*.
 5. Check the file list:
    - 6 meshes: main, `_Win`, `_LOD1`, `_LOD1_Win`, `_LOD2`, `_LOD2_Win`
    - 5 textures: BaseColor, ControlMask, MaskMap, Normal, Emissive
@@ -56,7 +56,7 @@ Do this once per station. The steps below use 01; repeat for 02.
    *If that preset isn't offered or you can't find the station, use **City Service** instead and tell me.*
 7. **Write down the Import Seed** (keep it private). Needed to update the asset later.
 8. Click **Import**. 📸 any error.
-9. Open the asset browser, search **UK_RuralStation01**, and place it on flat ground with space around it.
+9. Open the asset browser, search **AshcombeStation01**, and place it on flat ground with space around it.
    📸 from above, showing the whole lot.
 
 **Check:** the building's road side (steps, "ASHCOMBE STATION" sign) should face the lot's front/road edge.
@@ -76,7 +76,7 @@ Select the placed station; its components appear in the inspector on the right.
 3. **UI Object** component (add it if missing):
    - **Group:** same as the base train station (Transportation → Train). If unsure, 📸 the base
      station's UI Object and copy it.
-   - **Icon:** click the icon → *select from disk* → `Thumbnails\UK_RuralStation01_Icon.png`.
+   - **Icon:** click the icon → *select from disk* → `Thumbnails\AshcombeStation01_Icon.png`.
 4. Use the **⋯** menu next to the asset in the workspace → **Save**. Save after every part from here on.
 
 ---
@@ -85,7 +85,7 @@ Select the placed station; its components appear in the inspector on the right.
 
 ### Colour variations (livery)
 
-1. Open **Asset Browser → Render Prefabs**, search `UK_RuralStation01` and select the **main mesh**
+1. Open **Asset Browser → Render Prefabs**, search `AshcombeStation01` and select the **main mesh**
    (not `_LOD1`/`_LOD2`, not `_Win`).
 2. **Add Component → Color Properties.**
 3. Under **Color Variations**, add one item per livery. In each item:
@@ -198,7 +198,7 @@ Wiki *Method 1/2* (Share). The values for the upload panel:
 
 | Field | Suggestion |
 |---|---|
-| Thumbnail | `Thumbnails\UK_RuralStation01_ModThumbnail.jpg` (square, < 2 MB) |
+| Thumbnail | `Thumbnails\AshcombeStation01_ModThumbnail.jpg` (square, < 2 MB) |
 | Name (≤ 60) | `Ashcombe Rural Railway Station` |
 | Short description (≤ 200) | `Victorian red-brick country station with canopy, footbridge and two 160 m platforms. Includes a single-platform version.` |
 | Screenshots | up to 10 in-game .jpg (I can suggest shots) |
