@@ -58,8 +58,11 @@ class MeshBuilder:
             if side in rects:
                 self.quad(*corners, rects[side])
 
-    def to_object(self, name, material=True, recalc_normals=False):
-        bmesh.ops.remove_doubles(self.bm, verts=self.bm.verts, dist=1e-5)
+    def to_object(self, name, material=True, recalc_normals=False, merge=False):
+        # Merging is off by default: it collapses back-to-back faces of double-sided cards
+        # (fences, lattice, valances) into one, leaving them invisible from one side in-game.
+        if merge:
+            bmesh.ops.remove_doubles(self.bm, verts=self.bm.verts, dist=1e-5)
         bmesh.ops.triangulate(self.bm, faces=self.bm.faces, quad_method="BEAUTY", ngon_method="BEAUTY")
         if recalc_normals:  # only safe for closed meshes; faces are built outward-facing anyway
             bmesh.ops.recalc_face_normals(self.bm, faces=self.bm.faces)
