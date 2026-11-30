@@ -169,7 +169,7 @@ sc.objects["Plane"].data.materials.append(flat((0.3, 0.33, 0.25), rough=0.9))
 sc.render.engine = "CYCLES"
 sc.cycles.samples = 32
 sc.cycles.device = "CPU"
-sc.render.resolution_x, sc.render.resolution_y = 1200, 700
+sc.render.resolution_x, sc.render.resolution_y = (512, 512) if "--square" in args else (1200, 700)
 sc.render.filepath = out
 bpy.ops.render.render(write_still=True)
 print("rendered", out, "bounds", [round(v, 2) for v in lo], [round(v, 2) for v in hi])
